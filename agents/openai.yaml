@@ -1,0 +1,4 @@
+interface:
+  display_name: "网球高光剪辑"
+  short_description: "剪辑单打与双打完整回合，校正镜头并制作原声成片、比分牌和 4:3 封面。"
+  default_prompt: "用 $tennis-highlights 剪这场网球高光，保留完整回合和球场原声，并把赛果写进比分牌和封面。如果资料还不够，请一次告诉我需要提供哪些文件和信息。"
