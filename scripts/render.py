@@ -12,6 +12,7 @@ import tempfile
 from PIL import Image, ImageOps
 
 from graphics import cover, scoreboard
+from landing import PANEL_POSITION, PANEL_SIZE, draw_serve_speed, events_for, panel_timeline, serve_speed_for
 from media import extract_frame, ffmpeg, local_path
 
 
@@ -58,7 +59,9 @@ def prepare(manifest, art_only):
         source = local_path(cut["source"], manifest)
         if not source.is_file():
             raise ValueError(f"Missing video: {source}")
-        clips.append((source, start, frames, set_no, roll, cut.get("silent", False)))
+        events = events_for(config, cut, start, stop, fps, frames)
+        serve_speed = serve_speed_for(config, cut, start, stop)
+        clips.append((source, start, frames, set_no, roll, cut.get("silent", False), events, serve_speed))
         previous_set = set_no
     if not art_only and not clips:
         raise ValueError("Provide reviewed cuts before rendering the video.")
@@ -106,8 +109,8 @@ def encoding_options(codec, fps):
     ]
 
 
-def write_part(directory, index, clip, fps, encoding):
-    source, start, frames, set_no, roll, silent = clip
+def write_part(config, directory, index, clip, fps, encoding):
+    source, start, frames, set_no, roll, silent, events, serve_speed = clip
     duration = f"{float(frames / fps):.9f}"
     image = directory / f"set-{set_no}.png"
     inputs = ["-ss", f"{start:.9f}", "-i", source, "-i", image]
@@ -121,7 +124,23 @@ def write_part(directory, index, clip, fps, encoding):
         "pad=1600:900:(ow-iw)/2:(oh-ih)/2", *rotate_filter(roll),
         "pad=1600:1200:0:150:color=0x0a1728", "setsar=1",
     ]
-    graph = f"[0:v]{','.join(filters)}[court];[court][1:v]overlay=0:0:repeatlast=1[out]"
+    graph = f"[0:v]{','.join(filters)}[court];[court][1:v]overlay=0:0:repeatlast=1"
+    next_input = 3 if silent else 2
+    x, y = PANEL_POSITION
+    if events is not None:
+        timeline = panel_timeline(config, events, fps, directory, index)
+        inputs += ["-f", "concat", "-safe", "0", "-i", timeline]
+        graph += f"[score];[score][{next_input}:v]overlay={x}:{y}:repeatlast=1"
+        next_input += 1
+        y += PANEL_SIZE[1] + 8
+    if serve_speed is not None:
+        offset, kmh = serve_speed
+        badge = directory / f"serve-{index:04}.png"
+        draw_serve_speed(config, kmh, badge)
+        inputs += ["-i", badge]
+        graph += (f"[annotated];[annotated][{next_input}:v]overlay={x}:{y}:repeatlast=1:"
+                  f"enable='gte(t,{offset:.9f})*lt(t,{offset+2:.9f})'")
+    graph += "[out]"
     path = directory / f"part-{index:04}.mov"
     ffmpeg([
         *inputs, "-filter_complex_threads", 2, "-filter_complex", graph, "-map", "[out]", "-map", audio,
@@ -146,7 +165,7 @@ def render(config, fps, cover_frames, clips, directory, poster, staged_video, co
     parts = [(opening, hold)]
     for index, clip in enumerate(clips, 1):
         print(f"Rendering cut {index}/{len(clips)}", flush=True)
-        parts.append(write_part(directory, index, clip, fps, encoding))
+        parts.append(write_part(config, directory, index, clip, fps, encoding))
     timeline = directory / "timeline.ffconcat"
     timeline.write_text("ffconcat version 1.0\n" + "".join(
         f"file '{path.name}'\nduration {duration}\n" for path, duration in parts
