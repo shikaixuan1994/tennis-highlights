@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a manually reviewed tennis cut list into a 4:3 video and cover."""
+"""Render a manually reviewed tennis cut list into a 16:9 video and a 4:3 cover."""
 import argparse
 from fractions import Fraction
 from io import BytesIO
@@ -12,8 +12,9 @@ import tempfile
 from PIL import Image, ImageOps
 
 from graphics import cover, scoreboard
-from landing import PANEL_POSITION, PANEL_SIZE, draw_serve_speed, events_for, panel_timeline, serve_speed_for
+from landing import PANEL_POSITION, PANEL_SIZE, draw_speed_badge, events_for, panel_timeline, serve_speed_for
 from media import extract_frame, ffmpeg, local_path
+from shots import prepare_shots, shots_timeline
 
 
 def score_pair(value):
@@ -60,8 +61,9 @@ def prepare(manifest, art_only):
         if not source.is_file():
             raise ValueError(f"Missing video: {source}")
         events = events_for(config, cut, start, stop, fps, frames)
-        serve_speed = serve_speed_for(config, cut, start, stop)
-        clips.append((source, start, frames, set_no, roll, cut.get("silent", False), events, serve_speed))
+        shots = prepare_shots(config, cut, start, stop, fps, frames)
+        serve_speed = serve_speed_for(config, cut, start, stop) if shots is None else None
+        clips.append((source, start, frames, set_no, roll, cut.get("silent", False), events, serve_speed, shots))
         previous_set = set_no
     if not art_only and not clips:
         raise ValueError("Provide reviewed cuts before rendering the video.")
@@ -110,7 +112,7 @@ def encoding_options(codec, fps):
 
 
 def write_part(config, directory, index, clip, fps, encoding):
-    source, start, frames, set_no, roll, silent, events, serve_speed = clip
+    source, start, frames, set_no, roll, silent, events, serve_speed, shots = clip
     duration = f"{float(frames / fps):.9f}"
     image = directory / f"set-{set_no}.png"
     inputs = ["-ss", f"{start:.9f}", "-i", source, "-i", image]
@@ -122,7 +124,7 @@ def write_part(config, directory, index, clip, fps, encoding):
     filters = [
         f"fps={fps}:start_time=0", "scale=1600:900:force_original_aspect_ratio=decrease:force_divisible_by=2:out_range=tv:out_color_matrix=bt709",
         "pad=1600:900:(ow-iw)/2:(oh-ih)/2", *rotate_filter(roll),
-        "pad=1600:1200:0:150:color=0x0a1728", "setsar=1",
+        "setsar=1",
     ]
     graph = f"[0:v]{','.join(filters)}[court];[court][1:v]overlay=0:0:repeatlast=1"
     next_input = 3 if silent else 2
@@ -133,10 +135,14 @@ def write_part(config, directory, index, clip, fps, encoding):
         graph += f"[score];[score][{next_input}:v]overlay={x}:{y}:repeatlast=1"
         next_input += 1
         y += PANEL_SIZE[1] + 8
+    if shots is not None:
+        timeline = shots_timeline(config, shots, fps, directory, index)
+        inputs += ["-f", "concat", "-safe", "0", "-i", timeline]
+        graph += f"[annotated];[annotated][{next_input}:v]overlay={x}:{y}:repeatlast=1"
     if serve_speed is not None:
         offset, kmh = serve_speed
         badge = directory / f"serve-{index:04}.png"
-        draw_serve_speed(config, kmh, badge)
+        draw_speed_badge(config, kmh, badge)
         inputs += ["-i", badge]
         graph += (f"[annotated];[annotated][{next_input}:v]overlay={x}:{y}:repeatlast=1:"
                   f"enable='gte(t,{offset:.9f})*lt(t,{offset+2:.9f})'")
@@ -157,7 +163,8 @@ def render(config, fps, cover_frames, clips, directory, poster, staged_video, co
     ffmpeg([
         "-framerate", fps, "-loop", 1, "-i", poster,
         "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", hold,
-        "-map", "0:v:0", "-map", "1:a:0", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1",
+        "-map", "0:v:0", "-map", "1:a:0", "-vf", "scale=1200:900:out_range=tv:out_color_matrix=bt709,"
+        "pad=1600:900:200:0:color=0x0a1728,format=yuv420p,setsar=1",
         "-c:a", "pcm_s16le", "-ar", 48000, "-ac", 2, *encoding, opening,
     ])
     for set_no in range(1, len(config["sets"]) + 1):

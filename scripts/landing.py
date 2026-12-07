@@ -14,8 +14,9 @@ SINGLES_WIDTH_M = 8.23
 SERVICE_DEPTH_M = 6.40
 SINGLES_INSET = (DOUBLES_WIDTH_M - SINGLES_WIDTH_M) / (2 * DOUBLES_WIDTH_M)
 TEAM_COLORS = ("#4ee6f2", "#ffba62")
-PANEL_SIZE = (236, 389)
-PANEL_POSITION = (1338, 174)
+PANEL_SIZE = (236, 420)
+SPEED_BADGE_SIZE = (236, 98)
+PANEL_POSITION = (1338, 24)
 COURT_WIDTH_PX = 120
 COURT_HEIGHT_PX = COURT_WIDTH_PX * COURT_LENGTH_M / DOUBLES_WIDTH_M
 COURT_LEFT = (PANEL_SIZE[0] - COURT_WIDTH_PX) / 2
@@ -108,25 +109,30 @@ def serve_speed_for(config, cut, start, stop):
             or not start <= hit_time < end_time < stop):
         raise ValueError("Serve speed needs ordered hit and end times inside the cut.")
     locate = calibration_for(config, cut)
+    return hit_time-start, planar_average_kmh(hit, end, locate)
+
+
+def planar_average_kmh(hit, end, locate):
     x1, y1 = court_location(hit, locate)
     x2, y2 = court_location(end, locate)
     distance = math.hypot((x2-x1)*DOUBLES_WIDTH_M, (y2-y1)*COURT_LENGTH_M)
-    speed = distance * 3.6 / (end_time-hit_time)
+    speed = distance * 3.6 / (end["time"]-hit["time"])
     if not math.isfinite(speed) or speed <= 0:
-        raise ValueError("Verify the serve speed anchors and timing.")
-    return hit_time-start, max(5, round(speed/5)*5)
+        raise ValueError("Verify the speed anchors and timing.")
+    return max(5, round(speed/5)*5)
 
-
-def draw_serve_speed(config, kmh, output):
-    image = Image.new("RGBA", (PANEL_SIZE[0], 47))
+def draw_speed_badge(config, kmh, output, label="发球均速", color=WHITE):
+    image = Image.new("RGBA", SPEED_BADGE_SIZE)
     draw = ImageDraw.Draw(image)
     path = font_for(config)
-    draw.rounded_rectangle((2, 1, 233, 45), radius=12, fill=(10, 23, 37, 247),
-                           outline="#3d5267", width=2)
-    text(draw, (15, 23), "发球均速", path, 17)
+    draw.rounded_rectangle((2, 1, 233, 96), radius=13, fill=(10, 23, 37, 247),
+                           outline="#59778a", width=2)
+    draw.ellipse((17, 17, 26, 26), fill=color)
+    text(draw, (35, 23), label, path, 25, color, width=182)
+    draw.line((16, 43, 220, 43), fill="#34495c")
     reading = f"≈{kmh}" if kmh is not None else "—"
-    text(draw, (168, 23), reading, path, 23, anchor="rm")
-    text(draw, (219, 24), "km/h", path, 15, MUTED, anchor="rm")
+    text(draw, (16, 68), reading, path, 39)
+    text(draw, (220, 73), "km/h", path, 20, MUTED, anchor="rm")
     image.save(output)
 
 
@@ -169,7 +175,7 @@ def draw_panel(config, points, absent, latest):
     image = Image.new("RGBA", PANEL_SIZE)
     draw = ImageDraw.Draw(image)
     path = font_for(config)
-    draw.rounded_rectangle((2, 2, 233, 386), radius=20, fill=(10, 23, 37, 247),
+    draw.rounded_rectangle((2, 2, 233, 418), radius=20, fill=(10, 23, 37, 247),
                            outline="#3d5267", width=2)
     draw.line((16, 43, 220, 43), fill="#34495c")
     for x, roster, color in zip((14, 122), config["teams"], TEAM_COLORS):
@@ -202,9 +208,9 @@ def draw_panel(config, points, absent, latest):
     for index, (team, x, y, estimated) in enumerate(points):
         px, py = left+x*width, top+y*length
         color = TEAM_COLORS[team-1]
-        radius = 7 if estimated else 6
+        radius = 8 if estimated else 7
         if isinstance(latest, tuple) and index == len(points)-1:
-            draw.ellipse((px-11, py-11, px+11, py+11), outline=WHITE, width=2)
+            draw.ellipse((px-13, py-13, px+13, py+13), outline=WHITE, width=3)
         box = (px-radius, py-radius, px+radius, py+radius)
         if estimated:
             draw.ellipse(box, fill="#142a3b", outline=color, width=2)
@@ -215,12 +221,15 @@ def draw_panel(config, points, absent, latest):
     text(draw, (33, 373), "确认", path, 14, MUTED)
     draw.ellipse((80, 369, 88, 377), outline=MUTED, width=2)
     text(draw, (94, 373), "估算", path, 14, MUTED)
-    counts = f"{len(points)+absent} 拍"
-    if latest == "net_fault":
-        counts += " · 下网"
-    elif absent:
-        counts += f" / {len(points)} 点"
-    text(draw, (218, 373), counts, path, 14, MUTED, anchor="rm", width=86)
+    text(draw, (219, 373), f"{len(points)} 点", path, 15, anchor="rm")
+    draw.line((16, 388, 220, 388), fill="#34495c")
+    status = {"net_fault": "下网", "no_bounce": "未触地", "unverified": "未定位"}
+    if isinstance(latest, tuple):
+        latest_status = "估算落点" if latest[3] else "确认落点"
+    else:
+        latest_status = status.get(latest, "暂无落点")
+    text(draw, (16, 402), latest_status, path, 15, WHITE)
+    text(draw, (219, 402), f"{len(points) + absent} 拍", path, 15, MUTED, anchor="rm")
     return image
 
 def panel_timeline(config, events, fps, directory, index):

@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 SIZE = (1600, 1200)
+VIDEO_SIZE = (1600, 900)
 NAVY = "#0a1728"
 PANEL = "#162940"
 LINE = "#435673"
@@ -67,37 +68,28 @@ def metadata(config):
 
 def scoreboard(config, set_no, output):
     path = font_for(config)
-    im = Image.new("RGBA", SIZE)
+    im = Image.new("RGBA", VIDEO_SIZE)
     draw = ImageDraw.Draw(im)
-    draw.rectangle((0, 0, 1599, 149), fill=NAVY)
-    draw.rectangle((0, 1050, 1599, 1199), fill=NAVY)
-    draw.line((0, 149, 1599, 149), fill=LINE, width=2)
-    draw.line((0, 1050, 1599, 1050), fill=LINE, width=2)
-    draw.rounded_rectangle((53, 38, 63, 107), radius=4, fill=LIME)
-    name = "  ".join(filter(None, (config.get("series"), config["title"])))
-    text(draw, (83, 60), name, path, 44, width=700)
-    text(draw, (85, 111), metadata(config), path, 25, MUTED, width=690, bold=False)
-
+    draw.rounded_rectangle((24, 24, 391, 194), radius=13, fill=(10, 23, 40, 226),
+                           outline=LINE, width=2)
     item = config["sets"][set_no - 1]
     scores = item["games"]
-    draw.rounded_rectangle((808, 13, 1547, 136), radius=17, fill=PANEL, outline=LINE, width=2)
-    draw.rounded_rectangle((818, 21, 1002, 128), radius=12, fill="#21344b")
     label = "赛果" if len(config["sets"]) == 1 else f"第 {set_no} 盘"
-    extra = item.get("tiebreak")
-    if extra:
-        text(draw, (910, 52), label, path, 25, anchor="mm")
-        text(draw, (910, 98), f"抢七 {extra[0]}:{extra[1]}", path, 22, MUTED, anchor="mm")
-    else:
-        text(draw, (910, 75), label, path, 27, anchor="mm")
-    for row, y in enumerate((46, 103)):
+    if item.get("tiebreak"):
+        first, second = item["tiebreak"]
+        label += f"  ·  抢七 {first}:{second}"
+    text(draw, (38, 48), label, path, 18, LIME)
+    name = "  ".join(filter(None, (config.get("series"), config["title"])))
+    text(draw, (377, 48), name, path, 16, MUTED, anchor="rm", width=195)
+    text(draw, (40, 175), metadata(config), path, 16, MUTED, width=330, bold=False)
+
+    for row, y in enumerate((89, 138)):
         winner = scores[row] > scores[1 - row]
         if winner:
-            draw.rounded_rectangle((1013, y - 24, 1539, y + 24), radius=10, fill="#253a42")
-            draw.rounded_rectangle((1370, y - 15, 1447, y + 15), radius=8, fill=LIME)
-            text(draw, (1409, y), "获胜", path, 21, NAVY, anchor="mm")
-        team(draw, config["teams"][row], 1024, y, 335, path, 30)
-        text(draw, (1493, y), scores[row], path, 41, LIME if winner else WHITE, anchor="mm")
-    draw.line((1018, 75, 1527, 75), fill=LINE)
+            draw.rounded_rectangle((32, y - 21, 383, y + 21), radius=7, fill="#253a42")
+            text(draw, (314, y), "获胜", path, 16, LIME, anchor="mm")
+        team(draw, config["teams"][row], 40, y, 250, path, 23)
+        text(draw, (360, y), scores[row], path, 29, LIME if winner else WHITE, anchor="mm")
     im.save(output)
 
 
