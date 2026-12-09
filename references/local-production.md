@@ -57,7 +57,7 @@ python3 "$SKILL/scripts/render.py" "/path/edit.json" "/path/原声成片.mp4"
 
 预览模式写 JPEG 和各盘比分牌 PNG。成片模式写 16:9 原速 H.264/AAC MP4 与独立 4:3 JPEG。片头将完整封面居中放入 16:9 画布，开打后比分与分析直接叠在比赛画面的角落。渲染后检查整条视频是否能解码，并保护已有的目标文件。Mac 如确认工具链支持 VideoToolbox，可给成片命令加 `--encoder h264_videotoolbox`。视频和封面最终放进用户指定的目录。沿用本系列的本机位置时可以使用 `~/Desktop/网球剪辑成片`。
 
-同一清单可加逐回合落点和开场发球均速。落点用每段的 `landings`，发球均速用每段的 `serve_speed`，两者可独立使用。只需原声高光时，原有清单可以直接运行。字段示例和复查要点见 [落点标注与渲染](landing-analysis.md)。
+默认逐拍分析版为每个回合同时填入 `landings` 和 `shots`，发球作为 `shots` 的第一拍。只做发球测速时可用 `serve_speed`。用户明确要求纯剪辑时，可直接运行仅含切点的清单。字段和复查要点见 [落点标注与渲染](landing-analysis.md) 和 [逐拍动作和球速](shot-analysis.md)。
 
 ## 输出复核
 

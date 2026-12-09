@@ -1,4 +1,4 @@
 interface:
   display_name: "网球高光剪辑"
-  short_description: "剪辑 16:9 原速网球高光，叠加比分和逐拍动作、球速或落点，配 4:3 封面。"
-  default_prompt: "用 $tennis-highlights 按最新版剪这场比赛，保留完整回合和球场原声，加上赛果、逐拍动作和估算球速，输出 16:9 视频和 4:3 封面。"
+  short_description: "剪辑原声网球高光，默认叠加比分、逐拍落点、技术动作和估算球速，配 4:3 封面。"
+  default_prompt: "用 $tennis-highlights 剪这场比赛，保留球场原声，加上逐拍落点、技术动作和估算球速（含发球），交付 16:9 成片和 4:3 封面。"
