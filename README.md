@@ -2,9 +2,9 @@
 
 给 Codex 用的网球榜单剪辑技能。可以从整场录像直接选球，也可以把以前剪好的高光、独立回合和逐拍工程混在一起，做一份个人、双打组合或全场榜单。
 
-**[下载 Codex 安装包 v1.0.0](https://github.com/shikaixuan1994/tennis-highlights/raw/refs/heads/tennis-top-plays-v1.0.0/tennis-top-plays-codex-v1.0.0.zip)** · [版本与校验](#版本与校验) · [技能说明](SKILL.md)
+**[下载 Codex 安装包 v1.0.0](https://github.com/shikaixuan1994/tennis-top-plays/releases/download/v1.0.0/tennis-top-plays-codex-v1.0.0.zip)** · [版本与校验](#版本与校验) · [技能说明](SKILL.md)
 
-本分支单独存放 `tennis-top-plays`。请下载上方的 Codex 安装包，解压后文件夹名为 `tennis-top-plays`。
+本技能已在 [独立仓库](https://github.com/shikaixuan1994/tennis-top-plays) 发布。[查看 v1.0.0 正式版](https://github.com/shikaixuan1994/tennis-top-plays/releases/tag/v1.0.0) 或直接下载上方的安装包。本分支保留原始文件，之前分享的下载链接仍可使用。
 
 ## 先试这两句
 
