@@ -1,4 +1,7 @@
 interface:
-  display_name: "网球高光剪辑"
-  short_description: "剪辑原声网球高光，默认叠加比分、逐拍落点、技术动作和估算球速，配 4:3 封面。"
-  default_prompt: "用 $tennis-highlights 剪这场比赛，保留球场原声，加上逐拍落点、技术动作和估算球速（含发球），交付 16:9 成片和 4:3 封面。"
+  display_name: "网球五佳球与十佳球"
+  short_description: "从整场录像或剪好的高光里挑选精彩分，制作个人、双打或全场榜单。"
+  default_prompt: "用 $tennis-top-plays 从我提供的整场录像或已有高光中制作网球五佳球。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#126557"

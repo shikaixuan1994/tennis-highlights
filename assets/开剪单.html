@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>网球五佳球与十佳球 · 开剪单</title>
+<style>
+:root{--ink:#102f2e;--muted:#4e6766;--rule:#d8e0db;--accent:#d4fc5e;--court:#0d403c;--deep:#072f2f;--light:#eff4ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f4ef}
+main,header{width:min(1140px,calc(100% - 64px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:27px 0 18px;border-bottom:1px solid #cad6cf}header span,.flex,.tags{display:flex;gap:10px;align-items:center}header span{font-size:14px;font-weight:720;letter-spacing:.07em;color:#19433f}header small{font-size:13px;color:var(--muted)}
+main{padding:27px 0 54px}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.03em;line-height:1.28;font-weight:840}h2{font-size:20px;letter-spacing:-.012em;font-weight:740}h2 span{margin-right:11px;font-size:16px;font-weight:760;color:#287063;font-variant-numeric:tabular-nums}p{color:var(--muted);font-size:14px}.lead{font-size:15px;margin-top:8px}.grid{display:grid;grid-template-columns:1.54fr 1fr;gap:24px;align-items:start;margin-top:24px}.paper{padding:0 28px;border:1px solid var(--rule);border-radius:18px;background:#fff}.block{padding:21px 0 23px}.block+.block,.prefs{border-top:1px solid var(--rule)}.fields{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:13px}
+fieldset{min-width:0;border:0;margin:0;padding:0}label,legend{font-size:14px;color:#213e3b;font-weight:620}legend{padding:0}button,input,textarea,select{font:inherit;color:inherit}button,label,summary,select{cursor:pointer}input[type=text],textarea,select{display:block;width:100%;margin-top:7px;border-radius:10px;background:#fcfdfb;border:1px solid #bdcfc8;font-size:16px;padding:11px 12px;line-height:1.5}input[type=text]{min-width:0}textarea{resize:vertical;min-height:75px}select{white-space:normal;max-width:100%;font-size:15px;min-height:48px}::placeholder{color:#657d78;opacity:1}button{border:none;background:none;padding:0}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #43ab9a;outline-offset:3px}
+.buttons{display:flex;gap:3px;padding:4px;background:#eef3ed;border-radius:11px;margin-top:7px}.buttons label{flex:1;position:relative;text-align:center}.buttons input{position:absolute;left:2px;top:3px;opacity:0;width:1px}.buttons b{display:block;padding:9px 2px;font-size:14px;font-weight:600;white-space:nowrap;border-radius:8px}.buttons input:checked+b{background:var(--court);color:white;box-shadow:0 2px 6px #123e3522}.buttons input:focus-visible+b{outline:3px solid #47b79b;outline-offset:2px}
+.prompt{display:block;margin-top:14px}.quiet{color:#608079;font-weight:400;font-size:13px}.tip{font-size:13px;margin-top:7px;line-height:1.58}.explain{margin-top:6px}.rules{margin-top:12px}.prefs{padding:18px 0}.prefs summary{font-weight:690;font-size:15px;line-height:1.65}.prefs summary span{font-weight:400;color:var(--muted);font-size:13px;margin-left:10px}.prefs[open] summary span{display:none}.prefs .fields{margin-top:16px}.prefs select{font-size:14px}.prefs p{margin:12px 0 0}.foot{padding:14px 0;color:var(--muted);font-size:13px}
+aside{position:sticky;top:14px;min-width:0;background:var(--deep);color:#fafcf9;border-radius:18px;overflow:hidden;box-shadow:0 9px 32px #042c2411}.brand{position:relative;background:linear-gradient(108deg,#144a45,#0a3936);padding:21px 24px 23px;min-height:129px;isolation:isolate;overflow:hidden}.brand svg{position:absolute;top:-3px;right:-12px;height:151px;z-index:-1}.label{letter-spacing:.16em;font-size:11px;font-weight:740;color:#b9d1c9}.rank{color:var(--accent);font-size:44px;line-height:1.09;font-weight:780;letter-spacing:-.045em;font-style:italic;margin-top:8px}.tag{display:inline-block;margin-top:8px;color:#def5ee;font-size:13px;letter-spacing:.09em}
+.pad{padding:20px 24px 23px}.flex{justify-content:space-between}.pad h2{font-size:18px}.textBtn{font-size:13px;color:var(--accent);padding:4px 0;border-bottom:1px solid #c9ef5a60}pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;line-height:1.69;font-family:inherit;font-size:14px;color:#e0ede6;margin:13px 0 18px;max-height:min(49vh,448px);overflow:auto;scrollbar-color:#75a49f #1e4946;scrollbar-width:thin}.status{border-top:1px solid #e6fff122;padding:14px 0;font-size:13px;line-height:1.55;color:#bcdad1}.go{background:var(--accent);color:#122e28;width:100%;font-weight:730;font-size:16px;border-radius:10px;min-height:49px}.go:hover{background:#e2ff8f}.download{display:inline-block;border:0;color:#d4f5ea;font-size:13px}.mini{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;margin-top:12px}.mini .notice{font-size:12px;color:#b6d6cb;max-width:70%}.mobile{display:none}.faint{color:#51776f}
+@media(min-width:861px) and (max-height:810px){pre{max-height:31vh}.brand{padding:17px 22px;min-height:112px}.rank{font-size:36px}.pad{padding:16px 21px}.brand svg{height:133px}}
+@media(max-width:1030px){.fields{grid-template-columns:1fr}.grid{grid-template-columns:1.25fr 1fr;gap:17px}.paper{padding:0 21px}}
+@media(max-width:860px){main,header{width:min(628px,calc(100% - 32px))}.grid{grid-template-columns:minmax(0,1fr);margin-top:20px}aside{position:static}.brand{padding:17px 20px;min-height:110px}.rank{font-size:36px}.brand svg{height:130px}pre{max-height:none}.mobile{display:inline-block;margin-top:12px;padding:7px 15px;border-radius:20px;background:var(--accent);color:var(--ink);text-decoration:none;font-size:14px;font-weight:690}.foot{padding:9px 4px}header{padding:17px 0 13px}header small{font-size:12px}main{padding:24px 0 60px}.block{padding:18px 0 20px}h2{font-size:18px}.pad{padding:18px 20px 20px}.fields{gap:12px}.prefs select,select{font-size:16px}.prefs summary span{display:block;margin:4px 0 0}.lead{font-size:14px}}
+@media(max-width:417px){.paper{padding:0 16px}.pad,.brand{padding-left:16px;padding-right:16px}header span{font-size:13px}.brand svg{height:114px}.buttons b{font-size:13px}.rank{font-size:30px}.grid{gap:13px}.prefs select,select{padding:10px 8px}header small{font-size:11px}h1{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><span><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#144c46"/><path d="M4 6 Q17 7 11 26 M17 2 Q11 20 24 22" fill="none" stroke="#dcff77" stroke-width="2.3"/></svg>网球榜单  /  开剪单</span><small>仅在本机生成文字</small></header>
+<main>
+<h1>挑出最值得回看的几分</h1>
+<p class="lead">先选素材来源，写下怎么认出你。把生成的请求复制到已安装技能的 Codex 里就能开始。</p>
+<details class="prefs" style="border:0;padding:12px 0 0"><summary>第一次用？查看安装方法</summary><p>解压 ZIP，在电脑上的 Codex 打开含 SKILL.md 的 tennis-top-plays 文件夹。复制下面的安装请求发给 Codex。装好后新开对话，附上球赛视频或文件路径，发送本页生成的剪辑请求。</p><p id="install" style="padding:14px 18px;background:#fff;border-radius:12px;color:#143933">请检查这个目录中的 tennis-top-plays 技能，把它装到我的 Codex 个人技能目录。如果已有同名版本请先备份。在独立环境补齐缺少的依赖，运行 scripts/check.py 自检。</p><button id="installBtn" style="margin-top:11px;padding:8px 17px;border-radius:10px;background:#0d403c;color:white" type="button">复制安装请求</button></details>
+<a href="#preview" class="mobile" id="jump">查看剪辑请求 ↓</a>
+<div class="grid">
+<div>
+<div class="paper">
+<section class="block">
+<h2><span>01</span>从哪里开始？</h2>
+<fieldset class="rules"><legend>素材来源</legend><div class="buttons">
+<label><input name="entry" type="radio" value="raw" checked><b>整场录像</b></label><label><input name="entry" type="radio" value="highlights"><b>已有高光</b></label><label><input name="entry" type="radio" value="mixed"><b>两者混用</b></label>
+</div></fieldset><p class="tip" id="routeTip"></p>
+<div id="reuseWrap" hidden><label class="prompt"><input type="checkbox" id="reuse"> 接着同一对话里刚剪好的高光做</label></div>
+</section>
+<section class="block">
+<h2><span>02</span>选几球，为谁剪？</h2>
+<div class="fields">
+<fieldset><legend>榜单数量</legend><div class="buttons">
+<label><input name="count" type="radio" value="五佳球" checked><b>五佳</b></label><label><input name="count" type="radio" value="十佳球"><b>十佳</b></label><label><input name="count" type="radio" value="自动"><b>看素材</b></label>
+</div></fieldset>
+<fieldset><legend>榜单主角</legend><div class="buttons">
+<label><input name="who" type="radio" value="个人" checked><b>个人</b></label><label><input name="who" type="radio" value="组合"><b>组合</b></label><label><input name="who" type="radio" value="全场"><b>全场</b></label>
+</div></fieldset>
+</div>
+<div id="starWrap"><label class="prompt" for="star" id="starLabel">主角昵称</label><input type="text" id="star" placeholder="如小林，想匿名可写“我”" autocomplete="off"></div>
+</section>
+<section class="block">
+<h2><span>03</span>看哪些视频，怎么认人？</h2>
+<p class="explain" id="gameTip">多场时每场写一行。</p>
+<label class="prompt" for="games" id="gamesLabel">文件名或路径、主角穿着、双方分队</label>
+<textarea id="games" rows="3" placeholder="A01、A02 是同一场，我白衣黑裤，对手小周蓝衣。&#10;B.mov 是双打，我戴白帽，和小陈一队。" autocomplete="off"></textarea>
+<p class="tip" id="how">日期、球场、比分和大致时间有就写。换衣或换人时说明对应哪段。只给文件名时记得附上文件。</p>
+<details class="prefs" style="border:0;padding:12px 0 0"><summary>已经挑好部分球？<span id="currentChoice">默认从全部素材选</span></summary>
+<label class="prompt" for="pool">这些视频怎么用</label>
+<select id="pool"><option value="all">从全部素材中选球</option><option value="some">指定几分，再从其余视频里选</option><option value="fixed">已选定全部回合，只核验和排名</option></select>
+<label class="prompt" for="scope">片名或时间范围 <span class="quiet">选填</span></label>
+<input id="scope" type="text" placeholder="如 2026 年度、春季联赛或某场决赛">
+</details>
+</section>
+<section class="block">
+<h2><span>04</span>哪些分值得上榜？</h2>
+<label class="prompt" for="rule">入选标准</label><select id="rule"></select>
+<p class="tip" id="clarify"></p>
+<label class="prompt" for="must">必留、想找或排除的球 <span class="quiet">选填</span></label>
+<textarea id="must" rows="2" placeholder="必留和小周抢七的第一分。优先找快攻。热身不剪。"></textarea>
+</section>
+<details class="prefs" id="extras"><summary>调整成片与选球方式<span id="shortPref">完整分析版 · 直接剪</span></summary>
+<div class="fields">
+<div><label for="format">画幅</label><select id="format"><option>横竖两个版本</option><option>仅竖版 9:16</option><option>仅横版 16:9</option></select></div>
+<div><label for="sound">声音</label><select id="sound"><option>原声和配乐各一版</option><option>只要场地原声</option><option>只要配乐音效版</option></select></div>
+<div><label for="mode">分析深度</label><select id="mode"><option>完整分析版</option><option>简洁分析版</option><option>纯剪辑</option></select></div>
+<div><label for="approve">是否先选球</label><select id="approve"><option>直接剪</option><option>先看候选再决定</option></select></div>
+</div>
+<p class="tip" id="modeTip"></p>
+<label class="prompt" for="other">其他要求 <span class="quiet">选填</span></label>
+<textarea id="other" rows="2" placeholder="如开场用节奏最快的一分，隐藏球场名，保留昵称。"></textarea>
+</details>
+</div>
+<p class="foot">想看三维球路，尽量提供能看清两端底线、球网和网球的原速录像。没有原片也可以先用旧高光。缺少原声音轨时，无法保证还原现场声音。</p>
+</div>
+<aside id="preview" aria-label="生成的剪辑要求">
+<div class="brand">
+<svg viewBox="0 0 193 156" aria-hidden="true"><g fill="none" stroke="#80cbb2" stroke-width="1.15"><path fill="#255d56" d="M7 68 111 15 212 92 110 147Z"/><path d="m18 62 103 79M100 21l101 78M43 81l82-41M95 121l81-42M84 60l52 40"/><path d="M45 114 163 53 163 61 45 122Z" fill="#0c3535" stroke="#a3d8c8"/><path d="M38 61Q101-19 149 108" stroke="#defb75" stroke-width="2.3"/><circle cx="38" cy="61" r="3" fill="#d4fc5e" stroke="none"/><circle cx="149" cy="108" r="6.8" fill="#dbfc65" stroke="#142f30"/><circle cx="149" cy="108" r="10.6" stroke="#dbfc65" opacity=".55"/></g></svg>
+<div class="label">TENNIS &nbsp; / &nbsp; HIGHLIGHTS</div><div class="rank" id="rank">TOP 05</div><div class="tag" id="tag">个人 · 完整分析版</div>
+</div>
+<div class="pad">
+<div class="flex"><h2>剪辑请求</h2><button class="textBtn" id="sample" type="button">试填示例</button></div>
+<pre id="result" tabindex="0"></pre>
+<div class="status" id="status"></div>
+<button class="go" type="button" id="copy">复制剪辑请求</button>
+<div class="mini"><span class="notice" role="status" id="notice">可附视频或提供可读取的路径</span><button class="download" type="button" id="save">存为 TXT ↓</button></div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+'use strict';
+const q=id=>document.getElementById(id);
+const read=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const put=(name,v)=>{for(const r of document.getElementsByName(name))r.checked=r.value===v};
+const text=id=>q(id).value.trim();
+const choices={
+ '个人':[
+ ['我方得分，我起关键作用','直接制胜、逼出失误、为搭档制造机会都算。单靠搭档得分不收。','只选我方得分且主角作出关键贡献的回合，包括为搭档创造机会。'],
+ ['只选我的直接制胜球','对手已经触球又打出界，按逼出失误处理。','只选主角直接制胜的球，不把对手回球失误算成直接制胜。'],
+ ['我方得分都可以','可收录搭档主导的好球。','我方得分即可，允许搭档主导。'],
+ ['我打得精彩就行，不限胜负','可以选最后丢分的精彩防守或多拍对拉。','主角有精彩表现即可，不限这一分的胜负。']
+ ],
+ '组合':[
+ ['本组合得分，优先精彩配合','双打抢网、补位、穿越都可以，核对搭档。','只选指定组合得分的回合，优先精彩配合。'],
+ ['本组合打得精彩，不限胜负','只收指定的两人搭档上场的回合。','指定组合有精彩表现即可，不限这一分的胜负。']
+ ],
+ '全场':[
+ ['双方精彩回合，不限得分方','不限定某个人。要标姓名或比分时提供双方信息即可。','从双方选最精彩的回合，不限得分方。']
+ ]};
+const outputModes=[
+ '首帧封面，逐球转场，动态海报解释入选理由。尽量逐拍展示球员、动作、落点、均速、过网净高、三维球路和跑位。附封面、单球视频、逐拍表和复盘册。',
+ '保留实拍，配简短战术说明和入选理由，不做三维图和复盘册。',
+ '只剪实拍高光，加排名和转场，不加技术分析。'
+];
+const routeData={
+ raw:['直接从录像里挑出完整好球，无需先制作一条高光片。','多段录像写清顺序。热身、换人、换场和比赛结束时间有印象就写。','从整场原速录像开始，直接找完整回合做榜单。'],
+ highlights:['有成片就能开始。剪辑清单、逐拍表或原片有的话一起给。','注明所用高光版本。记得第几分、大概时间或动作，都能帮助定位。','从已有高光里再选，优先沿用能对上本版视频的清单和逐拍数据，复核末拍。'],
+ mixed:['可以把旧高光和新录像一起选。同一分只用一次。','每行标明原片或高光。哪些是同一场的不同版本，知道就写。','合并已有高光与原始录像。按实际回合去重，重合时优先用完整清晰的原速镜头。']
+};
+const sel=id=>q(id).selectedIndex;
+const players={'个人':'主角昵称','组合':'组合两人的昵称'};
+const nick={'个人':'','组合':''};
+let active='',stored=null;
+function resetRule(){
+ const who=read('who');
+ if(who===active)return;
+ if(active&&active!=='全场')nick[active]=q('star').value;
+ active=who;
+ q('starWrap').hidden=who==='全场';
+ q('starLabel').textContent=players[who]||'昵称';
+ q('star').placeholder=who==='组合'?'如小林和小陈':'如小林，想匿名可写“我”';
+ q('star').value=nick[who]||'';
+ q('gamesLabel').textContent=who==='全场'?'文件名或路径、收录范围，可补双方信息':who==='组合'?'文件名或路径、两人穿着和对手':'文件名或路径、主角穿着、双方分队';
+ q('games').placeholder=who==='全场'?'决赛 A 和 B 是同一场的上下段。双方都选，热身不收。':who==='组合'?'A.mov，我穿白衣黑裤，小陈穿蓝衣。只选我俩搭档的片段。':'A01、A02 是同一场，我白衣黑裤，对手小周蓝衣。\nB.mov 是双打，我戴白帽，和小陈一队。';
+ q('rule').replaceChildren(...choices[who].map((r,i)=>new Option(r[0],String(i))));
+}
+function update(){
+ resetRule();
+ const who=read('who'),n=read('count'),star=text('star'),mode=sel('mode'),poll=sel('approve'),pool=sel('pool');
+ const rule=choices[who][sel('rule')];
+ const target=who==='全场'?'全场榜':(who==='个人'?'个人榜':'组合榜')+'，主角为'+(star||(who==='个人'?'我':'指定的两人'));
+ let name=n==='自动'?'请按素材质量决定选五佳球还是十佳球。':'请帮我剪网球'+n+'。';
+ if(pool===2&&n==='自动')name='按已选回合的实际数量制作榜单。';
+ const entry=read('entry'),reuse=entry!=='raw'&&q('reuse').checked;
+ q('routeTip').textContent=routeData[entry][0];
+ q('gameTip').textContent=routeData[entry][1];
+ q('reuseWrap').hidden=entry==='raw';
+ q('how').textContent=reuse?'已有的姓名、比赛信息和分队直接沿用，只写新增或变更内容。':'日期、球场、比分有就写。记得附上文件或可读取的本机路径。';
+ const begin=reuse?'接着刚才剪完的高光，沿用已确认的球员、分队和赛果。'+(entry==='mixed'?routeData.mixed[2]:'优先复用对应清单，复核末拍。'):routeData[entry][2];
+ let m=['用 $tennis-top-plays '+name.replace(/^请帮我/,'')+target+'。',begin];
+ if(text('scope'))m.push('片名或收录范围为 '+text('scope'));
+ q('clarify').textContent=rule[1];
+ q('rank').textContent=n==='自动'?'BEST OF':n==='五佳球'?'TOP 05':'TOP 10';
+ q('tag').textContent=who+'榜   /   '+text('mode');
+ q('shortPref').textContent=text('mode')+' · '+text('approve');
+ q('currentChoice').textContent=['默认从全部素材选','指定部分回合','已选好全部回合'][pool];
+ if(text('games'))m.push('素材和场次\n'+text('games'));
+ m.push([ '从所给素材选球，同一分只收一次。', '保留我明确指定的回合，其余从素材中择优补齐。','采用我已经挑好的全部回合，只核验和排名，不自行更换。'][pool]);
+ m.push(rule[2]);
+ if(text('must'))m.push('选球备注\n'+text('must'));
+ if(pool===2)m.push('若片段与数量或入选要求有冲突，先指出具体回合和原因。');
+ else if(n==='自动')m.push('质量优先，不足五分请报实际合格数。');
+ else m.push('好球不足时请告知可用数量，别为凑数放宽标准。');
+ m.push('倒序排名，保留原速全场视角和死球后的反应，统一风格，突出不同球场。');
+ m.push(text('format')+'，'+text('sound')+'。'+outputModes[mode]+(mode?'':'标明推算，证据不足留空。'));
+ if(text('other'))m.push('其他要求\n'+text('other'));
+ m.push(poll?(pool===2?'先发编号预览和建议排名，等我确认后再做正片。':'先发编号预览、入选理由和可用备选，等我确认后再做正片。'):'先看素材，信息足够就直接剪。');
+ q('result').textContent=m.join('\n');
+ q('modeTip').textContent=outputModes[mode];
+ const hints=[];
+ if(!reuse&&who!=='全场'&&!text('games'))hints.push(who==='个人'?'文字里还没写主角穿着，可以随视频补充。':'请随视频说明怎么认出两位搭档。');
+ if(!reuse&&who==='组合'&&!star)hints.push('组合可写昵称，也可用服装代称。');
+ if(pool===1&&!text('must'))hints.push('指定的球可用对手、动作或时间来描述。');
+ if(stored)hints.unshift('当前为示例模式，发送前请换成真实信息。');
+ q('status').textContent=hints.join(' ')||(reuse&&entry==='highlights'?'可以复制了。回到上次剪高光的对话发送。':'可以复制了。视频请另附，或写明能读取的本机路径。');
+ const preview=q('result');
+ q('notice').textContent=preview.scrollHeight>preview.clientHeight+1?'可滚动预览，复制时包含全文':'本页不会读取或上传视频';
+ q('copy').textContent='复制剪辑请求';
+}
+const ids=['games','scope','pool','must','other','format','sound','mode','approve','rule','star'];
+function capture(){return {entry:read('entry'),reuse:q('reuse').checked,values:Object.fromEntries(ids.map(s=>[s,q(s).value])),who:read('who'),n:read('count'),nick:{...nick}}}
+function applyState(data){
+ put('entry',data.entry||'raw');q('reuse').checked=!!data.reuse;put('who',data.who);put('count',data.n);active='';
+ Object.assign(nick,{'个人':'','组合':''},data.nick||{});resetRule();
+ ids.forEach(id=>{const el=q(id);if(Object.prototype.hasOwnProperty.call(data.values,id))el.value=data.values[id];else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});
+ update();
+}
+q('sample').addEventListener('click',()=>{
+ if(stored){
+  const before=stored;stored=null;applyState(before);q('sample').textContent='试填示例';
+ }else{
+  stored=capture();
+  const source=read('entry'),games={raw:'A01 和 A02 为同一场。小林白衣黑裤，小周蓝衣。中心球场，小林 7 比 3 小周。',highlights:'春季联赛高光.mp4 原声版，小林白衣黑裤，小周蓝衣。第 2 分有一次反手变直线。',mixed:'原片 A01 和 A02，中心球场，小林白衣黑裤，小周蓝衣。\n高光 B.mov 是屋顶双打，小林蓝衣白帽，搭档小陈黑衣。对手穿灰衣和红衣。'};
+  applyState({entry:source,who:'个人',n:'五佳球',values:{star:'小林',scope:'年度个人五佳球',games:games[source],must:'保留和小周抢七的第一分。优先找变线和穿越，不收热身。',pool:q('pool').options[1].value}});
+  q('sample').textContent='恢复我的填写';
+ }
+});
+document.addEventListener('input',update);document.addEventListener('change',update);
+q('installBtn').addEventListener('click',async()=>{
+ const v=q('install');
+ try{await navigator.clipboard.writeText(v.textContent);q('installBtn').textContent='安装请求已复制'}
+ catch(e){const s=window.getSelection(),r=document.createRange();r.selectNodeContents(v);s.removeAllRanges();s.addRange(r);q('installBtn').textContent='已选中，请手动复制'}
+});
+q('copy').addEventListener('click',async()=>{
+ const v=q('result');
+ try{await navigator.clipboard.writeText(v.textContent)}
+ catch(e){
+  const s=window.getSelection(),r=document.createRange();r.selectNodeContents(v);s.removeAllRanges();s.addRange(r);
+  let done=false;try{done=document.execCommand('copy')}catch(e){}
+  if(!done){q('copy').textContent='已选中文字，请手动复制';q('notice').textContent='可长按或用键盘复制';return;}
+  s.removeAllRanges();
+ }
+ q('copy').textContent='已复制，去聊天里粘贴';q('notice').textContent=read('entry')==='highlights'&&q('reuse').checked?'请粘贴到上一条高光的对话':'别忘了附上视频或本机路径';
+});
+q('save').addEventListener('click',()=>{
+ const url=URL.createObjectURL(new Blob(['\ufeff',q('result').textContent+'\n'],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='网球榜单-'+read('who')+'-剪辑请求.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+
+update();
+</script>
+</body></html>
